@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f6f8b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="CPL" />
+  <title>Commercialization Pathway Ledger</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="safe-top-shield" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Revenue Pathway Tool</p>
+        <h1>Commercialization Pathway Ledger</h1>
+        <p class="subhead">Compare, prioritize, and validate multiple revenue pathways across a portfolio of tools.</p>
+      </div>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">☼</button>
+    </header>
+
+    <main>
+      <section class="panel today-panel">
+        <div class="today-top">
+          <div>
+            <p class="section-kicker">Pathway Portfolio</p>
+            <h2 id="snapshotLabel">0 pathways</h2>
+            <p id="localLabel" class="muted">Local device storage</p>
+          </div>
+          <div class="battery-ring">
+            <strong id="validationCoverage">0%</strong>
+            <span>validated</span>
+          </div>
+        </div>
+        <div class="metric-grid">
+          <article class="metric-card"><span>Pathways</span><strong id="totalPathways">0</strong></article>
+          <article class="metric-card"><span>Active</span><strong id="activePathways">0</strong></article>
+          <article class="metric-card"><span>Revenue</span><strong id="revenuePathways">0</strong></article>
+          <article class="metric-card"><span>Needs Contact</span><strong id="needsContact">0</strong></article>
+        </div>
+        <div class="threshold-line">
+          <div class="threshold-copy">
+            <strong id="ledgerStatus">Empty</strong>
+            <span id="ledgerNote">Start by adding one commercialization pathway for one tool.</span>
+          </div>
+          <div class="meter-track"><div id="validationBar" class="meter-fill"></div></div>
+        </div>
+      </section>
+
+      <section class="panel quick-panel">
+        <div class="section-heading">
+          <h2>Quick Add Pathway</h2>
+          <p>The pathway is the unit. One tool can have many pathways.</p>
+        </div>
+
+        <form id="pathwayForm" class="entry-form">
+          <input type="hidden" id="pathwayId" />
+
+          <label class="field"><span>Tool / Asset</span>
+            <input id="toolName" type="text" list="toolList" placeholder="Pathfinder OS, Executive OS, MLS Field Engine..." required />
+          </label>
+          <datalist id="toolList">
+            <option value="Executive OS"></option>
+            <option value="Pathfinder OS"></option>
+            <option value="MLS Field Engine"></option>
+            <option value="Helio Clock"></option>
+            <option value="Communication Meter"></option>
+            <option value="StageFlow"></option>
+            <option value="Operations Coordination Layer"></option>
+            <option value="Life Vitals"></option>
+            <option value="Founder Inventory"></option>
+            <option value="Tool Narrative OS"></option>
+          </datalist>
+
+          <label class="field"><span>Pathway Name</span>
+            <input id="pathwayName" type="text" placeholder="Parent Subscription, School Licensing, Chief of Staff Deployment..." required />
+          </label>
+
+          <div class="form-grid">
+            <label class="field"><span>Revenue Model</span>
+              <select id="revenueModel">
+                <option>Subscription</option><option>Licensing</option><option>Consulting</option>
+                <option>White Label</option><option>Marketplace</option><option>Enterprise</option>
+                <option>Training</option><option>Implementation</option><option>Partnership</option><option>Other</option>
+              </select>
+            </label>
+            <label class="field"><span>Status</span>
+              <select id="pathwayStatus">
+                <option>Idea</option><option selected>Mapped</option><option>Targeting</option><option>Outreach</option>
+                <option>Conversation</option><option>Pilot</option><option>Revenue</option><option>Paused</option>
+              </select>
+            </label>
+            <label class="field"><span>Potential</span>
+              <select id="potential"><option>Low</option><option selected>Medium</option><option>High</option></select>
+            </label>
+            <label class="field"><span>Difficulty</span>
+              <select id="difficulty"><option>Low</option><option selected>Medium</option><option>High</option></select>
+            </label>
+            <label class="field"><span>Evidence Level</span>
+              <select id="evidence">
+                <option value="0">0 · Theory</option><option value="1">1 · Internal conviction</option>
+                <option value="2">2 · External feedback</option><option value="3">3 · Active conversations</option>
+                <option value="4">4 · Pilot interest</option><option value="5">5 · Revenue</option>
+              </select>
+            </label>
+            <label class="field"><span>Target Contacts</span>
+              <input id="targetContacts" type="number" min="0" value="5" />
+            </label>
+          </div>
+
+          <details class="optional-details" open>
+            <summary>People + action</summary>
+            <div class="form-grid">
+              <label class="field"><span>Primary User</span><input id="primaryUser" type="text" placeholder="Student, executive, field rep..." /></label>
+              <label class="field"><span>Buyer</span><input id="buyer" type="text" placeholder="Parent, school, owner, organization..." /></label>
+              <label class="field"><span>Champion</span><input id="champion" type="text" placeholder="Counselor, chief of staff, ops manager..." /></label>
+              <label class="field"><span>Known Contacts</span><input id="knownContacts" type="text" placeholder="Cherie, Wes, Kevin..." /></label>
+            </div>
+            <label class="field"><span>Next Contact Type</span><input id="nextContactType" type="text" placeholder="Parent, counselor, HVAC owner..." /></label>
+            <label class="field"><span>Next Commercial Action</span><input id="nextAction" type="text" placeholder="Identify 3 parents, schedule demo..." /></label>
+          </details>
+
+          <details class="optional-details">
+            <summary>Optional notes</summary>
+            <label class="field"><span>Notes</span><input id="notes" type="text" maxlength="260" placeholder="Short commercialization note." /></label>
+          </details>
+
+          <div class="actions">
+            <button class="primary-btn" type="submit">Save</button>
+            <button id="resetBtn" class="secondary-btn" type="button">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><h2>Commercialization Meters</h2><p>Compare pathways by evidence, contact readiness, and revenue progress.</p></div>
+        <div id="commercialMeters" class="bar-list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading row-heading">
+          <div><h2>Pathway Ledger</h2><p id="pathwayCountLabel">0 pathways</p></div>
+          <select id="pathwayFilter" aria-label="Filter pathways">
+            <option value="all">All</option><option value="highest">Highest Score</option>
+            <option value="evidence">Highest Evidence</option><option value="fastest">Fastest To Test</option>
+            <option value="needs-contact">Needs Contact</option><option value="active">Active</option><option value="revenue">Revenue</option>
+          </select>
+        </div>
+        <div id="pathwaysList" class="entries-list"></div>
+      </section>
+
+      <section class="panel data-panel">
+        <div class="section-heading"><h2>Data</h2><p>Private, local, portable.</p></div>
+        <div class="actions wrap">
+          <button id="exportBtn" class="secondary-btn" type="button">Export JSON</button>
+          <label class="secondary-btn import-label">Import JSON<input id="importFile" type="file" accept="application/json,.json" hidden /></label>
+          <button id="clearAllBtn" class="danger-btn" type="button">Clear All</button>
+        </div>
+        <p id="lastExportLabel" class="muted small-note">Last export: never</p>
+      </section>
+    </main>
+  </div>
+
+  <template id="pathwayTemplate">
+    <article class="entry-card">
+      <div class="entry-main">
+        <div>
+          <p class="entry-title"></p>
+          <p class="entry-meta"></p>
+          <p class="entry-note"></p>
+        </div>
+        <div class="score-pill"></div>
+      </div>
+      <div class="entry-actions">
+        <button class="ghost-btn advance-pathway" type="button">Advance</button>
+        <button class="ghost-btn touch-pathway" type="button">Touch</button>
+        <button class="ghost-btn edit-pathway" type="button">Edit</button>
+        <button class="danger-text delete-pathway" type="button">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
